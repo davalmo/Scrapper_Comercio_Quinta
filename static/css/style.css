@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body, html { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+header {
+  background: #0d3b66;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+header h1 { margin: 0; font-size: 1.2rem; }
+#filtros { display: flex; gap: 16px; align-items: center; font-size: 0.9rem; }
+#contador { margin-left: auto; opacity: 0.85; }
+#map { height: calc(100vh - 56px); }
+.popup-nombre { font-weight: 600; font-size: 1rem; }
+.popup-direccion { color: #555; font-size: 0.85rem; margin: 4px 0; }
+.popup-coords { color: #999; font-size: 0.75rem; font-family: monospace; }
+.popup-horario { font-size: 0.8rem; color: #555; margin-top: 4px; }
+.popup-links { margin-top: 8px; font-size: 0.85rem; }
+.popup-links a { color: #0d3b66; text-decoration: none; }
+.popup-links a:hover { text-decoration: underline; }
