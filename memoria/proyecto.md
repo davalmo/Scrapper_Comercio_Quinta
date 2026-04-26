@@ -30,7 +30,7 @@ Mapear todos los comercios ubicados sobre la **Carrera 5 / Quinta Avenida en San
 5. **Fuentes de datos**:
    - Base: OSM/Overpass (gratis, sin key).
    - Enriquecimiento: scraping de Google Maps con Playwright en modo *headed* — sólo para campos que OSM no aporta (rating, total reseñas, contacto faltante, CID).
-   - Curaduría manual: `infomapa/comercios_cra5_santa_marta_v3.json` con 42 comercios verificados a mano (URLs de Google Maps validadas) como conjunto de control.
+   - Curaduría manual: `data/comercios_cra5_santa_marta_v3.json` con 42 comercios verificados a mano (URLs de Google Maps validadas) como conjunto de control.
    - Se mantiene descartada la Google Places API por costo.
 6. **Reseñas (texto completo)**: siguen aplazadas a Fase 2. El scraper actual sólo guarda `rating` y `total_resenas` en `comercio`; la tabla `resena` permanece vacía.
 
@@ -73,7 +73,7 @@ Esto **no se resuelve scrapeando más fuerte**. Simplemente no es información p
 - **Dedup contra registros existentes**: para cada hit busca dentro de ±0.0006° y se queda con el mejor candidato si la similitud de nombre (`SequenceMatcher`) ≥ 0.65 y la distancia ≤ 40 m. Si match → MERGE rellenando sólo huecos; si no → INSERT con `fuente='gmaps'` y `osm_id` derivado del MD5 del CID.
 - Anti-rate-limit: delays randomizados 5–15 s entre lugares, 8–18 s entre queries, **pausa larga 60–180 s cada 25 lugares**.
 
-### Dataset curado (`infomapa/comercios_cra5_santa_marta_v3.json`)
+### Dataset curado (`data/comercios_cra5_santa_marta_v3.json`)
 
 - 42 comercios validados a mano (Cra 5 entre Calle 10 y 22).
 - URLs de Google Maps verificadas. Fuentes: Booking, Tripadvisor, Tiendeo, Sucursales24, etc.
@@ -146,7 +146,7 @@ quinta/
 ├── logs/                 (vacío hasta ejecutar)
 ├── memoria/
 │   └── proyecto.md       (este archivo)
-├── infomapa/
+├── data/
 │   └── comercios_cra5_santa_marta_v3.json   42 comercios curados a mano
 ├── templates/
 │   └── index.html        Página del mapa (filtros: gastronomia / retail / servicios)
@@ -230,7 +230,7 @@ Por defecto, los valores de XAMPP funcionan sin cambios.
 - [ ] Usuario instala XAMPP y enciende MySQL.
 - [ ] Primer run de `extract.py` para ver cuántos comercios devuelve realmente el bbox recalibrado.
 - [ ] Primer run de `scrape_google.py` (Chromium se abre visible — no cerrar la ventana).
-- [ ] Comparar resultados contra `infomapa/comercios_cra5_santa_marta_v3.json` (42 comercios curados) para medir cobertura real.
+- [ ] Comparar resultados contra `data/comercios_cra5_santa_marta_v3.json` (42 comercios curados) para medir cobertura real.
 - [ ] Decidir si integrar el JSON curado al pipeline como tercera fuente (`fuente='manual'`).
 - [ ] Ajustar bbox si trae poco (ampliar) o mucho ruido (reducir).
 - [ ] Fase 2: extender el scraper a reseñas individuales (popular tabla `resena`) + enriquecimiento con LLM.
